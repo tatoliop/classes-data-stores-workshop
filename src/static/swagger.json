@@ -62,6 +62,47 @@
             }
           }
         }
+      },
+  "/movie/recommend/": {
+        "post": {
+          "description": "Recommend a movie from the database",
+          "consumes": [
+            "application/json"
+          ],
+          "produces": [
+            "application/json"
+          ],
+          "parameters": [
+            {
+              "name": "Input",
+              "in": "body",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer",
+                    "example": "2024"
+                  },
+                  "score": {
+                    "type": "integer",
+                    "example": "4"
+                  }
+                }
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Success"
+            },
+            "406": {
+              "description": "Missing parameters on input"
+            },
+            "500": {
+              "description": "Error during the ingestion"
+            }
+          }
+        }
       }
   }
 }
